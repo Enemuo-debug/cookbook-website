@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Recipes - Cookbook{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <div>
+      <h1>Recipes worth making again</h1>
+      <p>Save, browse, and search your favorite kitchen notes from one quiet cookbook.</p>
+    </div>
+    {% if g.user %}
+      <a class="button" href="{{ url_for('recipe_create') }}">Add recipe</a>
+    {% endif %}
+  </section>
+
+  <form class="search" method="get" action="{{ url_for('recipes') }}">
+    <input name="q" value="{{ q }}" placeholder="Search recipes by title" aria-label="Search recipes by title">
+    <button class="button button-secondary" type="submit">Search</button>
+    {% if q %}
+      <a class="clear-link" href="{{ url_for('recipes') }}">Clear</a>
+    {% endif %}
+  </form>
+
+  {% if recipes %}
+    <section class="recipe-grid" aria-label="Recipe list">
+      {% for recipe in recipes %}
+        <article class="recipe-card">
+          <div>
+            <h2><a href="{{ url_for('recipe_detail', recipe_id=recipe['id']) }}">{{ recipe["title"] }}</a></h2>
+            <p>{{ recipe["description"] or "No description yet." }}</p>
+          </div>
+          <span>By {{ recipe["author"] }}</span>
+        </article>
+      {% endfor %}
+    </section>
+  {% else %}
+    <section class="empty">
+      <h2>No recipes found</h2>
+      <p>{% if q %}Try a different title search.{% else %}Add the first recipe to get started.{% endif %}</p>
+    </section>
+  {% endif %}
+
+  <nav class="pagination" aria-label="Recipe pages">
+    {% if page > 1 %}
+      <a href="{{ url_for('recipes', page=page - 1, q=q) }}">Previous</a>
+    {% endif %}
+    <span>Page {{ page }} of {{ total_pages }}</span>
+    {% if page < total_pages %}
+      <a href="{{ url_for('recipes', page=page + 1, q=q) }}">Next</a>
+    {% endif %}
+  </nav>
+{% endblock %}
