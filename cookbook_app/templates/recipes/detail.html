@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}{{ recipe["title"] }} - Cookbook{% endblock %}
+
+{% block content %}
+  <article class="recipe-detail">
+    <div class="detail-header">
+      <div>
+        <a class="back-link" href="{{ url_for('recipes') }}">Back to recipes</a>
+        <h1>{{ recipe["title"] }}</h1>
+        <p>{{ recipe["description"] }}</p>
+        <span>By {{ recipe["author"] }}</span>
+      </div>
+      {% if g.user and g.user["id"] == recipe["user_id"] %}
+        <div class="actions">
+          <a class="button button-secondary" href="{{ url_for('recipe_edit', recipe_id=recipe['id']) }}">Edit</a>
+          <form method="post" action="{{ url_for('recipe_delete', recipe_id=recipe['id']) }}">
+            <button class="button button-danger" type="submit">Delete</button>
+          </form>
+        </div>
+      {% endif %}
+    </div>
+
+    <section class="detail-columns">
+      <div>
+        <h2>Ingredients</h2>
+        <p class="preserve-lines">{{ recipe["ingredients"] }}</p>
+      </div>
+      <div>
+        <h2>Instructions</h2>
+        <p class="preserve-lines">{{ recipe["instructions"] }}</p>
+      </div>
+    </section>
+  </article>
+{% endblock %}

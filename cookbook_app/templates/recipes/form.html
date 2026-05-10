@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}{{ action }} recipe - Cookbook{% endblock %}
+
+{% block content %}
+  <section class="narrow wide-form">
+    <h1>{{ action }} recipe</h1>
+    <form class="form" method="post">
+      <label>
+        Title
+        <input name="title" value="{{ recipe['title'] if recipe else '' }}" required>
+      </label>
+      <label>
+        Description
+        <input name="description" value="{{ recipe['description'] if recipe else '' }}">
+      </label>
+      <label>
+        Ingredients
+        <textarea name="ingredients" rows="7" required>{{ recipe['ingredients'] if recipe else '' }}</textarea>
+      </label>
+      <label>
+        Instructions
+        <textarea name="instructions" rows="9" required>{{ recipe['instructions'] if recipe else '' }}</textarea>
+      </label>
+      <button class="button" type="submit">{{ action }} recipe</button>
+    </form>
+  </section>
+{% endblock %}
