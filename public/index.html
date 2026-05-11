@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cookbook</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Cookbook</h1>
+        <p>Browse, search, and manage recipes.</p>
+      </header>
+
+      <section class="card">
+        <h2>Account</h2>
+        <input id="email" placeholder="email@example.com" />
+        <input id="password" type="password" placeholder="password" />
+        <button id="register">Register</button>
+        <button id="login">Login</button>
+        <button id="logout">Logout</button>
+        <p id="auth-status"></p>
+      </section>
+
+      <section class="card">
+        <h2>Recipes</h2>
+        <input id="search" placeholder="Search recipes by title" />
+        <div id="recipes"></div>
+      </section>
+
+      <section class="card">
+        <h2>Add or update recipe</h2>
+        <input id="recipe-id" placeholder="ID for update (optional)" />
+        <input id="title" placeholder="Title" />
+        <textarea id="description" placeholder="Description"></textarea>
+        <textarea id="ingredients" placeholder="Ingredients"></textarea>
+        <textarea id="instructions" placeholder="Instructions"></textarea>
+        <button id="save">Save recipe</button>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
